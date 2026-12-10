@@ -98,8 +98,8 @@ const pushTypes=[['competition','Konkurenční rizika',true],['weekly_report','T
 async function pushCall(body){
  const {data:{session},error:authError}=await db.auth.getSession();
  if(authError||!session)throw Error('Přihlas se znovu.');
- const request=async token=>fetch(SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/selpo-push',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+token},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
- let response;try{response=await request(session.access_token);if(response.status===401){const {data,error}=await db.auth.refreshSession();if(!error&&data.session)response=await request(data.session.access_token);}}catch(e){throw Error('Spojení se selpo-push selhalo ('+location.origin+'): '+e.message);}
+ const request=async token=>fetch(SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/selpo_push',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+token},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
+ let response;try{response=await request(session.access_token);if(response.status===401){const {data,error}=await db.auth.refreshSession();if(!error&&data.session)response=await request(data.session.access_token);}}catch(e){throw Error('Spojení se selpo_push selhalo ('+location.origin+'): '+e.message);}
  const data=await response.json().catch(()=>({}));if(!response.ok||data.error)throw Error('HTTP '+response.status+': '+(data.error||data.message||'Neplatná odpověď serveru'));return data;
 }
 function pushTimeout(p,label,ms=12000){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' – vypršel časový limit.')),ms)})]).finally(()=>clearTimeout(timer));}
