@@ -14,3 +14,5 @@
 
 /* v6.5.3: contrast and notification settings */
 button.metric{color:#fff;background:#ffffff12;text-align:left;border:1px solid #ffffff25;font-weight:600;min-width:0;overflow-wrap:anywhere}button.metric strong{color:#FFB84D}button.metric:hover{background:#ffffff20} .header-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}.header-actions button{margin-left:0}#notification-settings{display:grid;place-items:center;width:44px;height:44px;padding:0;background:#252525;color:#FFB84D;border:1px solid #666}#notification-settings[aria-pressed=true]{border-color:#FFB84D;background:#332619}@media(max-width:700px){header .header-actions{gap:6px}#notification-settings{width:44px;height:44px}header span{font-size:10px}header b{font-size:20px}}
+
+.monitor-card textarea{width:100%;background:#171717;color:#eee;border:1px solid #666;padding:12px;border-radius:8px;font:inherit}.metric{color:white}.metric strong{color:#ffad48}.monitor-card.crisis{border:2px solid #e34b4b;background:#401818}.monitor-card.crisis summary{color:#ffaaaa}.monitor-card button{margin:5px}.chat-toolbar button{white-space:nowrap}
